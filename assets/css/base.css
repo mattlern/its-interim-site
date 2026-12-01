@@ -367,19 +367,7 @@ p { text-wrap: pretty; }
   transition: transform var(--dur-3) var(--ease-out);
 }
 .is-compact .brand { transform: scale(.92); }
-.brand__mark { width: 44px; height: 44px; flex: none; }
-.brand__mark .m1 { fill: var(--color-primary); }
-.brand__mark .m2 { fill: var(--white); }
-.brand__txt { display: grid; gap: 2px; }
-.brand__name {
-  font-family: var(--font-display);
-  font-size: 1.7rem;
-  font-weight: 800;
-  line-height: .9;
-  text-transform: uppercase;
-  letter-spacing: .01em;
-}
-.brand__name b { font-weight: 700; color: var(--color-primary); }
+.brand__logo { display: block; height: 48px; width: auto; flex: none; }
 .brand__group {
   font-size: .66rem;
   font-weight: 600;
@@ -387,14 +375,11 @@ p { text-wrap: pretty; }
   letter-spacing: .22em;
   text-transform: uppercase;
   color: var(--color-text-muted);
+  padding: .55rem 0 .55rem .8rem;
+  border-left: 1px solid var(--color-border-strong);
 }
-.brand--inverse .brand__name { color: var(--white); }
-.brand--inverse .brand__group { color: var(--color-text-inverse-muted); }
-.brand:hover .brand__mark { animation: mark-wiggle .6s var(--ease-spring); }
-@keyframes mark-wiggle {
-  40% { transform: rotate(-8deg) scale(1.06); }
-  70% { transform: rotate(4deg); }
-}
+.brand--inverse .brand__group { color: var(--color-text-inverse-muted); border-color: var(--white-a30); }
+@media (max-width: 420px) { .site-header .brand__group { display: none; } }
 
 .nav {
   margin-left: auto;

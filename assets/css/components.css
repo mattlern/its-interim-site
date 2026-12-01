@@ -192,11 +192,13 @@
 .tiles > li { grid-column: span 2; }
 .tiles > li:nth-child(4) { grid-column: 2 / span 2; }
 .tiles > li:nth-child(5) { grid-column: 4 / span 2; }
+.tiles > li:first-child:nth-last-child(2) { grid-column: 2 / span 2; }
+.tiles > li:nth-child(2):last-child { grid-column: 4 / span 2; }
 @media (max-width: 640px) {
   .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .tiles > li:nth-child(4) { grid-column: span 2; }
   .tiles > li:nth-child(5) { grid-column: 2 / span 2; }
-  .tiles > li:nth-child(3):last-child { grid-column: 2 / span 2; }
+  .tiles > li:first-child:nth-last-child(2), .tiles > li:nth-child(2):last-child { grid-column: span 2; }
 }
 
 .tile {
@@ -787,7 +789,8 @@ a.tile:focus-visible { outline-offset: 6px; }
 .fam__body { display: grid; gap: 1.2rem; justify-items: start; min-width: 0; }
 .fam__body .h4 { margin-top: .6rem; }
 @media (max-width: 820px) {
-  .fam__grid { grid-template-columns: 1fr; }
+  .fam__grid,
+  .fam:nth-of-type(even) .fam__grid { grid-template-columns: minmax(0, 1fr); }
   .fam:nth-of-type(even) .fam__visual { order: 0; }
   .fam__visual .tile { max-width: 240px; }
 }

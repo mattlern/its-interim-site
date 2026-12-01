@@ -56,11 +56,10 @@
 
   /* ---------- Offres : chargement et carte ---------- */
   const FAMILLE_RULES = [
-    ['Ébénisterie', /ebenist/],
-    ['Agencement', /agenc|cuisin|stand/],
+    ['Agencement', /agenc|cuisin|stand|ebenist/],
     ['Menuiserie', /menuis|parquet|toupill|fenetre/],
   ];
-  ITS.FAMILLES = ['Menuiserie', 'Agencement', 'Ébénisterie', 'Autres métiers'];
+  ITS.FAMILLES = ['Menuiserie', 'Agencement', 'Autres métiers'];
 
   const guessFamille = (titre) => {
     const t = ITS.norm(titre);

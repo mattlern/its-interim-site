@@ -1,25 +1,25 @@
 /* ==========================================================================
    ITS Intérim — Design tokens
    Style Groupe LMI (losanges, cartes très arrondies, titres condensés,
-   boutons pilule) décliné en rouge vif.
+   boutons pilule) aux couleurs du logo ITS : rouge #BA323C et noir #1E1F21.
    Couches : primitives → sémantiques → composants.
    ========================================================================== */
 
 /* ---------- 1. Primitives ---------- */
 :root {
-  /* Rouge vif ITS */
-  --red-50:  #FEF1F0;
-  --red-100: #FCDCD9;
-  --red-200: #F7B3AD;
-  --red-400: #F23A45;
-  --red-500: #E30613;
-  --red-600: #C70511;
-  --red-700: #A1040E;
-  --red-800: #74030A;
+  /* Rouge du logo ITS (Pantone 174 C, version écran du site actuel) */
+  --red-50:  #FBF1F1;
+  --red-100: #F5DCDE;
+  --red-200: #E7B4B8;
+  --red-400: #DB6870;
+  --red-500: #BA323C;
+  --red-600: #A02A33;
+  --red-700: #84222A;
+  --red-800: #5C1820;
 
   /* Graphite (mine du crayon de charpentier) */
   --graphite-950: #131417;
-  --graphite-900: #1C1E22;
+  --graphite-900: #1E1F21;
   --graphite-800: #26292E;
   --graphite-700: #353940;
   --graphite-600: #484D56;
@@ -49,7 +49,7 @@
   --ink-a06: rgb(19 20 23 / .06);
   --ink-a40: rgb(19 20 23 / .40);
   --ink-a70: rgb(19 20 23 / .70);
-  --red-a28: rgb(227 6 19 / .28);
+  --red-a28: rgb(186 50 60 / .28);
 
   /* Typo */
   --font-display: "Barlow Condensed", "Roboto Condensed", "Arial Narrow", sans-serif;
@@ -102,7 +102,7 @@
   --shadow-1: 0 1px 2px rgb(19 20 23 / .06), 0 3px 10px rgb(19 20 23 / .05);
   --shadow-2: 0 10px 30px rgb(19 20 23 / .10);
   --shadow-3: 0 24px 60px rgb(19 20 23 / .20);
-  --shadow-red: 0 12px 30px rgb(227 6 19 / .28);
+  --shadow-red: 0 12px 30px rgb(186 50 60 / .28);
 }
 
 /* ---------- 2. Sémantiques ---------- */
