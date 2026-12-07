@@ -85,6 +85,7 @@
       missions: list(o.missions),
       profil: list(o.profil),
       famille: ITS.FAMILLES.includes(o.famille) ? o.famille : guessFamille(titre),
+      url: /^https:\/\//.test(String(o.url || '').trim()) ? String(o.url).trim() : '',
     };
   };
 

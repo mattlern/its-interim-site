@@ -1,53 +1,77 @@
 {
   "offres": [
     {
+      "lieu": "Auvergne-Rhône-Alpes",
+      "date": "",
+      "contrat": "Intérim",
+      "horaires": "35 h + heures supplémentaires",
+      "titre": "Aide menuisier (H/F)",
+      "ref": "1838-05",
+      "url": "https://lmi.tzportal.io/fr/jobs/1838-05",
+      "salaire": "12,31 à 13,50 € brut/h + 10 % de fin de mission et 10 % de congés payés",
+      "description": "Aider le menuisier au quotidien, sur chantier comme à l'atelier.",
+      "missions": [
+        "Aider le menuisier au quotidien, sur chantier comme à l'atelier",
+        "Porter, charger et décharger le matériel et les ouvrages",
+        "Faire les découpes, ponçages et perçages simples, visser et fixer",
+        "Donner un coup de main à la pose : tenir, caler, ajuster",
+        "Nettoyer et ranger le chantier, entretenir l'outillage"
+      ],
+      "profil": [
+        "Vous êtes bricoleur, manuel et débrouillard : vous aimez le travail bien fait",
+        "Pas de diplôme exigé, une première expérience dans le bâtiment est un plus",
+        "Vous êtes ponctuel, motivé et vous savez travailler en équipe",
+        "Vous n'avez pas peur du port de charges et du travail en extérieur",
+        "Permis B apprécié pour les déplacements sur les chantiers"
+      ]
+    },
+    {
+      "lieu": "Auvergne-Rhône-Alpes",
+      "date": "",
+      "contrat": "Intérim",
+      "horaires": "35 h + heures supplémentaires",
+      "titre": "Menuisier poseur bois (H/F)",
+      "ref": "1830-78",
+      "url": "https://lmi.tzportal.io/fr/jobs/1830-78",
+      "salaire": "14 à 16 € brut/h + 10 % de fin de mission et 10 % de congés payés",
+      "description": "Pose d'ouvrages bois en neuf et en rénovation : portes, fenêtres, placards, parquets, habillages et agencements sur mesure.",
+      "missions": [
+        "Prendre les cotes sur chantier et vérifier la conformité des supports avant intervention (aplombs, niveaux, réservations)",
+        "Poser des ouvrages bois en neuf et en rénovation : portes intérieures et extérieures, fenêtres, placards, parquets, habillages et agencements sur mesure",
+        "Réaliser les ajustements et retouches nécessaires sur site (coupe, rabotage, calage, quincaillerie, réglage des ouvrants)",
+        "Assurer les finitions et l'étanchéité des ouvrages (joints, calfeutrement, mise en jeu) dans le respect des règles de l'art et des DTU",
+        "Gérer son chantier en autonomie : organisation du poste, approvisionnement, respect des délais, sécurité et relation client jusqu'à la réception des travaux"
+      ],
+      "profil": [
+        "Vous disposez d'une expérience confirmée dans le domaine",
+        "Le permis B est apprécié",
+        "Vous êtes reconnu pour votre rigueur, votre bonne organisation ainsi que pour votre autonomie",
+        "Vous êtes outillé (manuel et électroportatif)"
+      ]
+    },
+    {
+      "lieu": "Auvergne-Rhône-Alpes",
+      "date": "",
+      "contrat": "Intérim",
+      "horaires": "35 h + heures supplémentaires",
       "titre": "Menuisier atelier (H/F)",
-      "lieu": "Lyon et ses environs",
-      "date": "",
-      "ref": "ma02",
-      "description": "Nous recherchons pour nos clients de Lyon et environs des menuisiers atelier (H/F). Sous la responsabilité d'un chef d'atelier, vous serez amené(e) à réaliser différents ouvrages (mobilier d'agencement et/ou menuiseries) à partir de plans. Le véhicule est un plus appréciable."
-    },
-    {
-      "titre": "Maçons traditionnels (H/F)",
-      "lieu": "Lyon (69)",
-      "date": "",
-      "ref": "mt02",
-      "description": "Recherchons pour nos clients H/F maçons traditionnels spécialisés en rénovation."
-    },
-    {
-      "titre": "Menuisier agenceur atelier (H/F)",
-      "lieu": "Vaulx-en-Velin (69)",
-      "date": "",
-      "ref": "ma01",
-      "description": "Recherchons un menuisier agenceur atelier sachant utiliser la programmation de commandes numériques."
-    },
-    {
-      "titre": "Chef d'équipe étanchéité (H/F)",
-      "lieu": "Lyon (69)",
-      "date": "",
-      "ref": "cee01",
-      "description": "Recherchons chef d'équipe étanchéité : longue mission. Permis indispensable."
-    },
-    {
-      "titre": "Menuisier poseur (H/F)",
-      "lieu": "Lyon et ses environs",
-      "date": "",
-      "ref": "mp01",
-      "description": "Nous recherchons pour nos clients de Lyon et environs des menuisiers poseurs (H/F). Le véhicule est un plus appréciable."
-    },
-    {
-      "titre": "Charpentier couvreur (H/F)",
-      "lieu": "Lyon et ses environs",
-      "date": "",
-      "ref": "cc01",
-      "description": "Recherchons des charpentiers couvreurs. Nombreuses missions à pourvoir sur Grand Lyon."
-    },
-    {
-      "titre": "Plaquiste confirmé (H/F)",
-      "lieu": "Lyon et ses environs",
-      "date": "",
-      "ref": "pc01",
-      "description": "Recherchons des plaquistes confirmés."
+      "ref": "1847-36",
+      "url": "https://lmi.tzportal.io/fr/jobs/1847-36",
+      "salaire": "14 à 16 € brut/h + 10 % de fin de mission et 10 % de congés payés",
+      "description": "Débit, usinage, assemblage et finitions en atelier : portes, fenêtres, escaliers, meubles et agencements sur mesure.",
+      "missions": [
+        "Lire et interpréter les plans, fiches de débit et gammes de fabrication pour préparer la production",
+        "Débiter, usiner et corroyer les bois et panneaux sur machines traditionnelles et numériques (scie à format, dégauchisseuse, raboteuse, toupie, mortaiseuse, CN)",
+        "Assembler et monter les ouvrages en atelier : portes, fenêtres, escaliers, meubles et agencements sur mesure (tenon-mortaise, dominos, lamello, placage, plaquage de chants)",
+        "Réaliser les finitions et le montage de la quincaillerie : ponçage, vernissage ou lasure, réglage des ouvrants, contrôle qualité avant expédition",
+        "Entretenir et régler son parc machines, gérer les approvisionnements matière et respecter les consignes de sécurité et de rangement de l'atelier"
+      ],
+      "profil": [
+        "Vous disposez d'une expérience confirmée dans le domaine",
+        "Le permis B est apprécié",
+        "Vous êtes reconnu pour votre rigueur, votre bonne organisation ainsi que pour votre autonomie",
+        "Vous êtes outillé (manuel et électroportatif)"
+      ]
     }
   ]
 }

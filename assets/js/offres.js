@@ -149,8 +149,9 @@
 ${o.description ? `<div class="od__section"><h3 class="h4">Le poste</h3>${paras(o.description)}</div>` : ''}
 ${bullets('Vos missions', o.missions)}
 ${bullets('Votre profil', o.profil)}
+${o.url ? `<div class="od__section"><a class="btn btn--primary btn--block" href="${e(o.url)}" target="_blank" rel="noopener">Postuler sur notre portail ${ITS.icon('arrow', 'i-arrow')}</a></div>` : ''}
 <form class="apply-box form" data-form="offre" novalidate>
-  <p class="h3">Postuler à cette offre</p>
+  <p class="h3">${o.url ? 'Ou candidature rapide' : 'Postuler à cette offre'}</p>
   <input type="hidden" name="offre" value="${e(o.ref.toUpperCase())} · ${e(o.titre)}">
   <div class="form__row">
     <div class="field"><label class="label" for="od-prenom">Prénom <span class="req">*</span></label><input class="input" id="od-prenom" name="prenom" type="text" autocomplete="given-name" required></div>

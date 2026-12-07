@@ -80,6 +80,8 @@
       <input id="date" placeholder="Dès que possible">
       <label for="ref">Référence <small>(facultatif, sans espace)</small></label>
       <input id="ref" placeholder="mp02">
+      <label for="url">Lien de l'offre sur le portail <small>(facultatif)</small></label>
+      <input id="url" type="url" placeholder="https://lmi.tzportal.io/fr/jobs/…">
       <label for="description">Description</label>
       <textarea id="description"></textarea>
       <div class="row">
@@ -102,7 +104,7 @@
 <script>
 (() => {
   const $ = (id) => document.getElementById(id);
-  const FIELDS = ['titre', 'lieu', 'date', 'ref', 'description'];
+  const FIELDS = ['titre', 'lieu', 'date', 'ref', 'url', 'description'];
   let offres = [];
   let editing = -1;
   let dirty = false;
