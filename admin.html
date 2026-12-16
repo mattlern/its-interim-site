@@ -48,26 +48,20 @@
     <h2>Accès réservé</h2>
     <label for="pwd">Mot de passe</label>
     <input id="pwd" type="password" autocomplete="current-password" required>
-    <p class="notice" id="gate-error" hidden>Mot de passe incorrect.</p>
-    <div class="row"><button class="primary" type="submit">Entrer</button></div>
+    <p class="notice" id="gate-error" hidden></p>
+    <div class="row"><button class="primary" type="submit" id="gate-btn">Entrer</button></div>
   </div>
 </form>
 <div class="wrap" id="app" hidden>
   <h1>Gestion <b>des offres</b></h1>
-  <p>Cette page sert à ajouter, modifier ou supprimer les offres de mission du site. Rien ne change sur le site tant que les 3 étapes ne sont pas terminées.</p>
+  <p>Cette page sert à ajouter, modifier ou supprimer les offres de mission du site. Rien ne change sur le site tant que vous n'avez pas cliqué sur « Publier sur le site ».</p>
 
   <ol class="steps">
-    <li><span class="num">1</span><h2>Préparer les offres</h2><p>Ajoutez, modifiez ou supprimez les offres ci-dessous. Les offres déjà en ligne sont chargées automatiquement.</p></li>
-    <li><span class="num">2</span><h2>Télécharger le fichier</h2><p>Cliquez sur « Télécharger offres.json ». Le fichier arrive dans votre dossier Téléchargements. Ne changez pas son nom.</p></li>
-    <li><span class="num">3</span><h2>Déposer le fichier</h2><p>Cliquez sur « Ouvrir la page de dépôt », glissez-y le fichier, puis cliquez sur le bouton vert « Commit changes ». Le site est à jour en une à deux minutes.</p></li>
+    <li><span class="num">1</span><h2>Préparer les offres</h2><p>Ajoutez, modifiez ou supprimez les offres ci-dessous. Les offres actuellement en ligne sont chargées automatiquement.</p></li>
+    <li><span class="num">2</span><h2>Publier</h2><p>Cliquez sur « Publier sur le site ». Le site est à jour en une à deux minutes.</p></li>
   </ol>
 
   <p class="notice" id="notice" hidden></p>
-  <div class="card" id="import" hidden>
-    <h2>Charger les offres actuelles</h2>
-    <p>Les offres en ligne n'ont pas pu être chargées. Choisissez le dernier fichier offres.json pour repartir des offres existantes.</p>
-    <input type="file" id="file" accept=".json,application/json">
-  </div>
 
   <div class="grid">
     <form class="card" id="form">
@@ -94,8 +88,7 @@
       <h2>Offres <span id="count"></span></h2>
       <div id="list"></div>
       <div class="row">
-        <button class="dark" type="button" id="download">Télécharger offres.json</button>
-        <a class="btn ghost" id="upload" href="https://github.com/mattlern/its-interim-site/upload/main" target="_blank" rel="noopener">Ouvrir la page de dépôt</a>
+        <button class="primary" type="button" id="publish">Publier sur le site</button>
       </div>
     </div>
   </div>
@@ -108,6 +101,19 @@
   let offres = [];
   let editing = -1;
   let dirty = false;
+  let password = '';
+  let sha = '';
+
+  const api = async (payload) => {
+    const r = await fetch('/api/offres', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ password, ...payload }),
+    });
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(data.error || "Le service ne répond pas. Réessayez dans un instant.");
+    return data;
+  };
 
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const notice = (msg, ok) => { const n = $('notice'); n.textContent = msg; n.hidden = !msg; n.classList.toggle('ok', Boolean(ok)); };
@@ -145,7 +151,7 @@
     }
     if (editing >= 0) offres[editing] = o; else offres.push(o);
     dirty = true;
-    notice('Offre enregistrée ici. Pensez aux étapes 2 et 3 pour la mettre en ligne.', true);
+    notice('Offre enregistrée ici. Cliquez sur « Publier sur le site » pour la mettre en ligne.', true);
     resetForm();
     render();
   });
@@ -170,59 +176,51 @@
       dirty = true;
       resetForm();
       render();
-      notice('Offre supprimée ici. Pensez aux étapes 2 et 3 pour mettre le site à jour.', true);
+      notice('Offre supprimée ici. Cliquez sur « Publier sur le site » pour mettre le site à jour.', true);
     }
   });
 
-  $('download').addEventListener('click', () => {
-    const blob = new Blob([JSON.stringify({ offres }, null, 2) + '\n'], { type: 'application/json' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = 'offres.json';
-    a.click();
-    dirty = false;
-    notice('Fichier téléchargé. Dernière étape : ouvrez la page de dépôt et glissez-y le fichier offres.json.', true);
-  });
-
-  $('file').addEventListener('change', async (e) => {
+  $('publish').addEventListener('click', async () => {
+    const btn = $('publish');
+    btn.disabled = true;
+    btn.textContent = 'Publication…';
     try {
-      load(JSON.parse(await e.target.files[0].text()));
-      $('import').hidden = true;
-      notice('Offres chargées depuis le fichier.', true);
-    } catch {
-      notice("Ce fichier n'est pas un fichier offres.json valide.");
+      const r = await api({ action: 'publish', offres, sha });
+      sha = r.sha || sha;
+      dirty = false;
+      notice(`Publié : ${r.count} offre${r.count > 1 ? 's' : ''}. Le site sera à jour d'ici une à deux minutes.`, true);
+    } catch (err) {
+      notice(err.message);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Publier sur le site';
     }
   });
 
   addEventListener('beforeunload', (e) => { if (dirty) e.preventDefault(); });
 
-  const start = () => {
-    $('gate').hidden = true;
-    $('app').hidden = false;
-    fetch('offres.json', { cache: 'no-store' })
-      .then((r) => { if (!r.ok) throw new Error(); return r.json(); })
-      .then(load)
-      .catch(() => { $('import').hidden = false; render(); });
-  };
-
-  /* Mot de passe : seule son empreinte est stockée ici, pas le mot de passe lui-même */
-  const EMPREINTE = '700ec643c8051f38d97d035598ff7313279983fdafc6c92504291ad897b2a440';
-  const empreinte = async (txt) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(txt)))]
-    .map((b) => b.toString(16).padStart(2, '0')).join('');
-  const ouvert = () => { try { return sessionStorage.getItem('its-admin') === EMPREINTE; } catch { return false; } };
-
   $('gate').addEventListener('submit', async (e) => {
     e.preventDefault();
-    if (await empreinte($('pwd').value) !== EMPREINTE) {
+    password = $('pwd').value;
+    $('gate-btn').disabled = true;
+    $('gate-error').hidden = true;
+    try {
+      const r = await api({ action: 'list' });
+      sha = r.sha;
+      load(r.offres);
+      $('gate').hidden = true;
+      $('app').hidden = false;
+    } catch (err) {
+      password = '';
+      $('gate-error').textContent = err.message;
       $('gate-error').hidden = false;
       $('pwd').select();
-      return;
+    } finally {
+      $('gate-btn').disabled = false;
     }
-    try { sessionStorage.setItem('its-admin', EMPREINTE); } catch { /* stockage indisponible */ }
-    start();
   });
 
-  if (ouvert()) start(); else $('pwd').focus();
+  $('pwd').focus();
 })();
 </script>
 </body>
