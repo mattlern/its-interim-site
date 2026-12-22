@@ -98,6 +98,8 @@
   filter: grayscale(1) contrast(1.06);
   transition: filter .7s var(--ease-out), transform .9s var(--ease-out);
 }
+/* Toutes les photos passent en couleur au survol */
+.ph:hover > img, .tile:hover img { filter: none; }
 
 /* ---------- Héros accueil ---------- */
 .hero {
@@ -232,13 +234,18 @@
 .tiles > li { grid-column: span 2; }
 .tiles > li:nth-child(4) { grid-column: 2 / span 2; }
 .tiles > li:nth-child(5) { grid-column: 4 / span 2; }
-.tiles > li:first-child:nth-last-child(2) { grid-column: 2 / span 2; }
-.tiles > li:nth-child(2):last-child { grid-column: 4 / span 2; }
+.tiles > li:first-child:nth-last-child(2) { grid-column: 1 / span 3; }
+.tiles > li:nth-child(2):last-child { grid-column: 4 / span 3; }
+/* Deux métiers seulement : cases plus grandes, au format paysage */
+.tiles > li:first-child:nth-last-child(2) .tile,
+.tiles > li:nth-child(2):last-child .tile { aspect-ratio: 4 / 3; }
 @media (max-width: 640px) {
   .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .tiles > li:nth-child(4) { grid-column: span 2; }
   .tiles > li:nth-child(5) { grid-column: 2 / span 2; }
   .tiles > li:first-child:nth-last-child(2), .tiles > li:nth-child(2):last-child { grid-column: span 2; }
+  .tiles > li:first-child:nth-last-child(2) .tile,
+  .tiles > li:nth-child(2):last-child .tile { aspect-ratio: 1; }
 }
 
 .tile {
