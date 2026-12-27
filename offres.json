@@ -1,15 +1,14 @@
 {
   "offres": [
     {
-      "lieu": "Auvergne-Rhône-Alpes",
-      "date": "",
-      "contrat": "Intérim",
-      "horaires": "35 h + heures supplémentaires",
       "titre": "Aide menuisier (H/F)",
+      "lieu": "Auvergne-Rhône-Alpes",
       "ref": "1838-05",
       "url": "https://lmi.tzportal.io/fr/jobs/1838-05",
-      "salaire": "12,31 à 13,50 € brut/h + 10 % de fin de mission et 10 % de congés payés",
       "description": "Aider le menuisier au quotidien, sur chantier comme à l'atelier.",
+      "contrat": "Intérim",
+      "salaire": "12,31 à 13,50 € brut/h + 10 % de fin de mission et 10 % de congés payés",
+      "horaires": "35 h + heures supplémentaires",
       "missions": [
         "Aider le menuisier au quotidien, sur chantier comme à l'atelier",
         "Porter, charger et décharger le matériel et les ouvrages",
@@ -26,15 +25,14 @@
       ]
     },
     {
-      "lieu": "Auvergne-Rhône-Alpes",
-      "date": "",
-      "contrat": "Intérim",
-      "horaires": "35 h + heures supplémentaires",
       "titre": "Menuisier poseur bois (H/F)",
+      "lieu": "Auvergne-Rhône-Alpes",
       "ref": "1830-78",
       "url": "https://lmi.tzportal.io/fr/jobs/1830-78",
-      "salaire": "14 à 16 € brut/h + 10 % de fin de mission et 10 % de congés payés",
       "description": "Pose d'ouvrages bois en neuf et en rénovation : portes, fenêtres, placards, parquets, habillages et agencements sur mesure.",
+      "contrat": "Intérim",
+      "salaire": "14 à 16 € brut/h + 10 % de fin de mission et 10 % de congés payés",
+      "horaires": "35 h + heures supplémentaires",
       "missions": [
         "Prendre les cotes sur chantier et vérifier la conformité des supports avant intervention (aplombs, niveaux, réservations)",
         "Poser des ouvrages bois en neuf et en rénovation : portes intérieures et extérieures, fenêtres, placards, parquets, habillages et agencements sur mesure",
@@ -50,15 +48,14 @@
       ]
     },
     {
-      "lieu": "Auvergne-Rhône-Alpes",
-      "date": "",
-      "contrat": "Intérim",
-      "horaires": "35 h + heures supplémentaires",
       "titre": "Menuisier atelier (H/F)",
+      "lieu": "Auvergne-Rhône-Alpes",
       "ref": "1847-36",
       "url": "https://lmi.tzportal.io/fr/jobs/1847-36",
-      "salaire": "14 à 16 € brut/h + 10 % de fin de mission et 10 % de congés payés",
       "description": "Débit, usinage, assemblage et finitions en atelier : portes, fenêtres, escaliers, meubles et agencements sur mesure.",
+      "contrat": "Intérim",
+      "salaire": "14 à 16 € brut/h + 10 % de fin de mission et 10 % de congés payés",
+      "horaires": "35 h + heures supplémentaires",
       "missions": [
         "Lire et interpréter les plans, fiches de débit et gammes de fabrication pour préparer la production",
         "Débiter, usiner et corroyer les bois et panneaux sur machines traditionnelles et numériques (scie à format, dégauchisseuse, raboteuse, toupie, mortaiseuse, CN)",
@@ -72,6 +69,13 @@
         "Vous êtes reconnu pour votre rigueur, votre bonne organisation ainsi que pour votre autonomie",
         "Vous êtes outillé (manuel et électroportatif)"
       ]
+    },
+    {
+      "titre": "yo",
+      "lieu": "do",
+      "date": "zp",
+      "ref": "do",
+      "description": "iejijge"
     }
   ]
 }
